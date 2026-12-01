@@ -210,10 +210,24 @@ export const useDiagnosticsPage = () => {
     await Promise.all([loadReport(), loadLogs()])
   }
 
+  const loadSupportBundle = async () => {
+    error.value = ''
+    const msg = await HttpUtils.get('api/diagnostics/bundle', { view: 'support' })
+    const bundle = msg.obj as { schema?: unknown; report?: unknown } | null | undefined
+    if (!msg.success || bundle?.schema !== 'solovey.diagnostics-support/v1' ||
+        !bundle.report || typeof bundle.report !== 'object' || Array.isArray(bundle.report)) {
+      error.value = (!msg.success && msg.msg) || i18n.global.t('diagnostics.supportBundleUnavailable')
+      return null
+    }
+    return { schema: bundle.schema, report: bundle.report }
+  }
+
   const copyReport = async () => {
     if (!report.value) return
     try {
-      await navigator.clipboard.writeText(JSON.stringify(report.value, null, 2))
+      const bundle = await loadSupportBundle()
+      if (!bundle) return
+      await navigator.clipboard.writeText(JSON.stringify(bundle.report, null, 2))
       push.success({
         message: i18n.global.t('success') + ': ' + i18n.global.t('copyToClipboard'),
         duration: 5000,
@@ -227,12 +241,12 @@ export const useDiagnosticsPage = () => {
   }
 
   const downloadBundle = async () => {
-    const msg = await HttpUtils.get('api/diagnostics/bundle')
-    if (!msg.success) {
-      if (msg.msg) error.value = msg.msg
-      return
+    try {
+      const bundle = await loadSupportBundle()
+      if (bundle) downloadJson(`solovey-ui-support-${Date.now()}.json`, bundle)
+    } catch {
+      error.value = i18n.global.t('diagnostics.supportBundleUnavailable')
     }
-    downloadJson(`solovey-ui-diagnostics-${Date.now()}.json`, msg.obj)
   }
 
   const downloadJson = (filename: string, value: unknown) => {

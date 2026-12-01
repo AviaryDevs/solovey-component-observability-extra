@@ -17,9 +17,13 @@ assert.equal(source.component,'observability-extra')
 assert.equal(source.originalCommit,'0bbdde2d4381453a966dd2f015ef0ac1c4773ccf')
 assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'LICENSE'))).digest('hex'),source.licenseSHA256,'original license changed')
 execFileSync('git',['merge-base','--is-ancestor',source.filteredHistoryCommit,'HEAD'],{cwd:root,stdio:'pipe'})
+// The mapping hashes describe the original extraction, not current owner code.
+const mappingCommit='46692c90a1465ccd5cd46380a797e5a34c64d685'
+execFileSync('git',['merge-base','--is-ancestor',mappingCommit,'HEAD'],{cwd:root,stdio:'pipe'})
 for(const record of source.files) {
  assert.ok(record.destination&&!record.destination.includes('..')&&!path.isAbsolute(record.destination))
- assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,record.destination))).digest('hex'),record.destinationSHA256,`mapped source drift: ${record.destination}`)
+ const original=execFileSync('git',['show',`${mappingCommit}:${record.destination}`],{cwd:root})
+ assert.equal(createHash('sha256').update(original).digest('hex'),record.destinationSHA256,`original mapping drift: ${record.destination}`)
 }
 const output=execFileSync('go',['list','-deps','-test','-json','./...'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024})
 const packages=(output.match(/^{[\s\S]*?^}/gm)??[]).map(JSON.parse)

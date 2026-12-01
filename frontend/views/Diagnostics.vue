@@ -7,7 +7,7 @@
         {{ $t('diagnostics.exportBundle') }}
       </v-btn>
       <v-btn prepend-icon="lucide:copy" variant="tonal" @click="copyReport" :disabled="!report">
-        {{ $t('copyToClipboard') }}
+        {{ $t('diagnostics.copySupportReport') }}
       </v-btn>
       <v-btn :loading="loading || logsLoading" prepend-icon="lucide:rotate-cw" variant="text" @click="refreshAll">
         {{ $t('actions.refresh') }}
@@ -30,7 +30,7 @@
         </v-col>
         <v-col cols="auto">
           <v-btn prepend-icon="mdi-content-copy" variant="tonal" @click="copyReport" :disabled="!report">
-            {{ $t('copyToClipboard') }}
+            {{ $t('diagnostics.copySupportReport') }}
           </v-btn>
         </v-col>
         <v-col cols="auto">
