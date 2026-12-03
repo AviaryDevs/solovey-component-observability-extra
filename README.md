@@ -6,7 +6,7 @@ The component keeps bounded host and CoreRuntime history in memory. Its existing
 
 ## Integration
 
-The Go module is `github.com/MalenkiySolovey/solovey-component-observability-extra`. It uses `solovey-host@v0.2.0` public observation and ComponentHost contracts. `Manifest()` returns the canonical `observability-extra` descriptor (manifest version 1, Host API `solovey.component-host/v1`). `New(warning)` creates an inactive lifecycle. The host admits and starts it with declared Scheduler and ObservationSampler capabilities. Stop drains its one job and retains retry state on failure.
+The module uses Solovey Host's public observation and ComponentHost contracts, pinned in [go.mod](go.mod). `Manifest()` returns the canonical `observability-extra` descriptor (manifest version 1, Host API `solovey.component-host/v1`). `New(warning)` creates an inactive lifecycle. The host admits and starts it with declared Scheduler and ObservationSampler capabilities. Stop drains its one job and retains retry state on failure.
 
 The `history` package owns rings, memory policy and queries. Construct a `Store` per host and bind a `Service` to that store, a settings reader and current-snapshot provider. Each store is isolated; importing packages does not schedule work, register a host or access storage. HostRef, fact source and freshness remain with the consuming host. Historical samples do not establish current Health.
 

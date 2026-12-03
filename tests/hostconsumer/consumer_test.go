@@ -4,10 +4,10 @@ package hostconsumer_test
 
 import (
 	"context"
-	extra "github.com/MalenkiySolovey/solovey-component-observability-extra"
-	history "github.com/MalenkiySolovey/solovey-component-observability-extra/history"
-	"github.com/MalenkiySolovey/solovey-host/componenthost"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
+	extra "github.com/AviaryDevs/solovey-component-observability-extra"
+	history "github.com/AviaryDevs/solovey-component-observability-extra/history"
+	"github.com/AviaryDevs/solovey-host/componenthost"
+	"github.com/AviaryDevs/solovey-host/hostref"
 	"github.com/robfig/cron/v3"
 	"testing"
 )
