@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	observabilitysvc "github.com/MalenkiySolovey/solovey-component-observability-extra/history"
+	observabilitysvc "github.com/AviaryDevs/solovey-component-observability-extra/history"
 )
 
 const (

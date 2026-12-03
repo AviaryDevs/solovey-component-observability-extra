@@ -4,7 +4,7 @@ package observability
 
 import (
 	"errors"
-	canonical "github.com/MalenkiySolovey/solovey-host/observation"
+	canonical "github.com/AviaryDevs/solovey-host/observation"
 	"time"
 )
 

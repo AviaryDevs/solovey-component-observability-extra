@@ -6,10 +6,10 @@ import (
 	"context"
 
 	"errors"
-	hostports "github.com/MalenkiySolovey/solovey-host/componenthost"
+	hostports "github.com/AviaryDevs/solovey-host/componenthost"
 	"sync"
 
-	"github.com/MalenkiySolovey/solovey-component-observability-extra/jobs"
+	"github.com/AviaryDevs/solovey-component-observability-extra/jobs"
 
 	"github.com/robfig/cron/v3"
 )

@@ -4,7 +4,7 @@ package observabilityextra
 
 import (
 	_ "embed"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/manifest"
+	"github.com/AviaryDevs/solovey-host/componenthost/manifest"
 )
 
 //go:embed component.json

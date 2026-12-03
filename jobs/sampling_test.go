@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	observabilitysvc "github.com/MalenkiySolovey/solovey-component-observability-extra/history"
+	observabilitysvc "github.com/AviaryDevs/solovey-component-observability-extra/history"
 )
 
 func TestSamplingJobAggregatesBuckets(t *testing.T) {

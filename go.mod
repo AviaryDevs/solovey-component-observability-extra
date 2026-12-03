@@ -1,8 +1,8 @@
-module github.com/MalenkiySolovey/solovey-component-observability-extra
+module github.com/AviaryDevs/solovey-component-observability-extra
 
 go 1.26.10
 
 require (
-	github.com/MalenkiySolovey/solovey-host v0.2.0
+	github.com/AviaryDevs/solovey-host v0.12.10
 	github.com/robfig/cron/v3 v3.0.1
 )
