@@ -3,7 +3,7 @@
   "references": {
     "component-observability-extra.module": "github.com/AviaryDevs/solovey-component-observability-extra",
     "host.module": "github.com/AviaryDevs/solovey-host",
-    "product.fixtureRepository": "MalenkiySolovey/solovey-ui"
+    "product.fixtureRepository": "AviaryDevs/solovey-ui"
   },
-  "registryProjectionSHA256": "23db75629a9d43f4107e2857dd48b966b18a803dc08a9c191e8b7fede136aa43"
+  "registryProjectionSHA256": "913e897f42ff7a2da2f51ce6819cc1314f326ee7ff692f379988e2aa4c4f5f37"
 }
